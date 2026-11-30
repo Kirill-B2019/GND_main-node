@@ -22,6 +22,7 @@ export const translations = {
       ecosystem: "Экосистема",
     },
     headerCta: "Майнить mGND",
+    plannedBadge: "запланирован",
     langSwitch: "Switch language",
     hero: {
       badge: "Смарт-блокчейн экосистемы НЕКСУС",
@@ -34,7 +35,7 @@ export const translations = {
       status: [
         { label: "Сеть", value: "ГАНИМЕД Mainnet" },
         { label: "chain_id", value: "ganimed-1" },
-        { label: "Стандарт", value: "GND-st1 · ЦФА 259-ФЗ" },
+        { label: "Стандарт", value: "GND-st1 · ЦФА 259-ФЗ · 282-ФЗ" },
         { label: "VM", value: "EVM + WASM + Move" },
       ],
     },
@@ -454,7 +455,7 @@ export const translations = {
   },
 
   en: {
-    brand: "GANYMED",
+    brand: "GANYMEDE",
     brandSub: "NEKSUS ecosystem",
     nav: {
       pillars: "Pillars",
@@ -469,24 +470,25 @@ export const translations = {
       ecosystem: "Ecosystem",
     },
     headerCta: "Mine mGND",
+    plannedBadge: "Coming soon",
     langSwitch: "Переключить язык",
     hero: {
       badge: "Smart blockchain of the NEKSUS ecosystem",
-      title: "GANYMED",
+      title: "GANYMEDE",
       subtitle: "in the NEKSUS ecosystem",
       tagline:
         "A Russian smart blockchain with GOST cryptography, real-world asset tokenization and native DFA mining. Environmental and humanitarian tokens are already live.",
       ctaPrimary: "mGND Mining",
       ctaSecondary: "All tokens",
       status: [
-        { label: "Network", value: "GANYMED Mainnet" },
+        { label: "Network", value: "GANYMEDE Mainnet" },
         { label: "chain_id", value: "ganimed-1" },
-        { label: "Standard", value: "GND-st1 · DFA 259-FZ" },
+        { label: "Standard", value: "GND-st1 · DFA 259-FZ · 282-FZ" },
         { label: "VM", value: "EVM + WASM + Move" },
       ],
     },
     pillars: {
-      eyebrow: "Why GANYMED",
+      eyebrow: "Why GANYMEDE",
       title: "Six pillars of the network",
       subtitle:
         "A technological foundation built for the requirements of the Russian digital economy.",
@@ -646,7 +648,7 @@ export const translations = {
       eyebrow: "Native DFA mining",
       title: "mGND Mining",
       subtitle:
-        "mGND is mined as the ecosystem's own DFA: GANYMED validators and mining nodes receive a digital asset for block confirmation.",
+        "mGND is mined as the ecosystem's own DFA: GANYMEDE validators and mining nodes receive a digital asset for block confirmation.",
       stepsTitle: "How mGND is mined",
       steps: [
         {
@@ -745,7 +747,7 @@ export const translations = {
         {
           name: "GANIMED-cross",
           status: "In development",
-          desc: "Native GOST bridge: GANYMED ↔ Ethereum / BSC / Polygon.",
+          desc: "Native GOST bridge: GANYMEDE ↔ Ethereum / BSC / Polygon.",
         },
         {
           name: "IBC",
@@ -851,7 +853,7 @@ export const translations = {
       subtitle: "A single contour: from the blockchain core to the secondary market and the lab.",
       items: [
         {
-          name: "GANYMED",
+          name: "GANYMEDE",
           role: "Blockchain core",
           desc: "Smart blockchain with GOST cryptography, AI governance and native DFA mining.",
         },
@@ -885,7 +887,7 @@ export const translations = {
     cta: {
       title: "Mine your native DFA",
       subtitle:
-        "Connect a GANYMED node and earn mGND for block confirmation. Or start by exploring the ecosystem tokens.",
+        "Connect a GANYMEDE node and earn mGND for block confirmation. Or start by exploring the ecosystem tokens.",
       primary: "Start mGND mining",
       secondary: "Explore tokens",
     },
