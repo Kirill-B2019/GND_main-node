@@ -13,7 +13,7 @@
 #   sudo systemctl restart ganimed
 
 [Unit]
-Description=GANYMED landing (Next.js standalone)
+Description=GANYMEDE landing (Next.js standalone)
 After=network.target
 
 [Service]

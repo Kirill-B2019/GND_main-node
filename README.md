@@ -19,7 +19,7 @@
 
 ## Секции лендинга
 
-1. **Hero** — фоновая графика `ganimed-bg.png` с анимацией zoom (18с), статус-строка сети (chain_id `ganimed-1`, VM: EVM + WASM + Move)
+1. **Hero** — фоновая графика `ganimed-bg.png` (прозрачная планета на едином фоне #1d1d1d) с анимацией zoom (18с), статус-строка сети (chain_id `ganimed-1`, VM: EVM + WASM + Move)
 2. **Опоры** — 6 технологических фундаментов (GND-st1 + KYC, гибридный PoSA, AI, circuit-breakers, 3 VM)
 3. **Характеристики** — TPS 1500–5000, финальность ≤10с, ГОСТ Р 34.10/34.11/34.12, СКЗИ ФСБ
 4. **Токены** (7, с фильтром по категориям):
@@ -43,7 +43,7 @@
 
 ```bash
 bun install
-bash scripts/fetch-bg.sh       # скачивает фоновую картинку Hero в public/
+bash scripts/fetch-bg.sh       # загружает и обрабатывает графику (лого + фон Hero)
 cp .env.example .env          # или создайте .env: DATABASE_URL=file:./db/custom.db
 mkdir -p db
 bun run db:push               # инициализация SQLite
@@ -57,6 +57,21 @@ bash scripts/fetch-bg.sh       # если ещё не выполнялся
 bun run build                 # next build (standalone) + копирование static/public
 bun run start                 # запуск .next/standalone/server.js на 3000
 ```
+
+## Графика и фирменный стиль
+
+Единый фон страницы — **#1d1d1d**: цвет совпадает с фоном официального логотипа
+[GANYMEDE Blockchain](https://aml.gnd-net.com/images/logo-gnd.png), поэтому логотип
+сливается со страницей без видимой рамки.
+
+Скрипт `bash scripts/fetch-bg.sh` скачивает исходники и готовит 4 файла:
+
+| Файл | Назначение |
+|---|---|
+| `public/logo-gnd-mark.png` | знак-планета (шапка, подвал), прозрачный фон |
+| `src/app/icon.png` | favicon/иконка приложения (планета на фоне #1d1d1d) |
+| `public/ganimed-bg.png` | фон секций Hero и CTA (белая планета, прозрачный фон) |
+| `public/logo-gnd.png` | полный логотип с текстом (флаг `--full`) |
 
 ## Деплой на Ubuntu + Nginx
 
@@ -86,13 +101,15 @@ deploy/
   ganimed.service     # systemd-юнит
   nginx-ganimed.conf  # reverse-proxy конфиг
 scripts/
-  fetch-bg.sh         # загрузка фоновой картинки Hero в public/
+  fetch-bg.sh         # загрузка и обработка графики (лого, фон Hero, favicon)
+  prepare-assets.mjs  # luminance → alpha, favicon на фоне #1d1d1d
 DEPLOY.md             # инструкция деплоя Ubuntu + Nginx
 ```
 
-> Фоновая картинка Hero (`public/ganimed-bg.png`) не хранится в репозитории —
-> скачайте её один раз скриптом `bash scripts/fetch-bg.sh` (источник: nexus-invest.fund/ganimed).
-> Без неё Hero работает (тёмный фон), но без графики.
+> Графика (`public/ganimed-bg.png`, `public/logo-gnd*.png`, `src/app/icon.png`) не хранится
+> в репозитории — выполните один раз `bash scripts/fetch-bg.sh` (источники: aml.gnd-net.com,
+> nexus-invest.fund/ganimed). Без неё сайт работает на едином фоне #1d1d1d, но без планеты
+> в Hero и знака в шапке/подвале.
 
 ---
 

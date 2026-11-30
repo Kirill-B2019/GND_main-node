@@ -17,18 +17,23 @@ db/*.db-journal
 .env
 .env*.local
 
-# фоновая картинка Hero — не хранится в репозитории, скачать: bash scripts/fetch-bg.sh
-public/ganimed-bg.png
-
-# lockfile (пересоздаётся командой bun install)
-bun.lock
-
 # misc
 .DS_Store
 *.pem
 npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
+
+# Графика — не хранится в репозитории, подготовить: bash scripts/fetch-bg.sh
+# (исходники кешируются в assets-src/)
+assets-src/
+public/ganimed-bg.png
+public/logo-gnd.png
+public/logo-gnd-mark.png
+src/app/icon.png
+
+# lockfile (пересоздаётся командой bun install)
+bun.lock
 
 # среда разработки / песочница (не часть продукта)
 skills/
