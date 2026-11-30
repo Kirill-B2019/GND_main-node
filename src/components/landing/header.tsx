@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Languages, Menu, X } from "lucide-react";
 import { useLangStore } from "@/lib/lang-store";
 import { useT } from "@/lib/use-t";
-import { OctopusLogo } from "./shared";
+import { GndLogo } from "./shared";
 
 export function LanguageToggle() {
   const lang = useLangStore((s) => s.lang);
@@ -58,7 +58,7 @@ export function Header() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a href="#hero" className="flex items-center gap-3" aria-label={t.brand}>
-          <OctopusLogo className="h-9 w-9" />
+          <GndLogo className="h-9 w-9" priority />
           <span className="flex flex-col leading-none">
             <span className="text-lg font-extrabold tracking-tight text-foreground">
               {t.brand}

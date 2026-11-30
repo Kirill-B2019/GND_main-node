@@ -37,24 +37,25 @@
 
 /*
   ГАНИМЕД landing — тёмная тема (dark-only).
-  Контраст WCAG AAA: фон #0A0A0B, текст #F8F8F8, muted #B0B1B5.
-  Акцент: лайм #C5FF41.
+  Единый фон #1D1D1D — совпадает с фоном лого GANYMEDE Blockchain
+  (aml.gnd-net.com/images/logo-gnd.png), лого сливается со страницей.
+  Контраст WCAG AAA: текст #F8F8F8, muted #B0B1B5. Акцент: лайм #C5FF41.
 */
 :root {
   --radius: 0.75rem;
-  --background: #0a0a0b;
+  --background: #1d1d1d;
   --foreground: #f8f8f8;
-  --card: rgba(25, 25, 28, 0.6);
+  --card: rgba(44, 44, 47, 0.55);
   --card-foreground: #f8f8f8;
-  --popover: #141416;
+  --popover: #242427;
   --popover-foreground: #f8f8f8;
   --primary: #c5ff41;
   --primary-foreground: #0a0a0b;
-  --secondary: #1e1e21;
+  --secondary: #2c2c30;
   --secondary-foreground: #f8f8f8;
-  --muted: #1a1a1d;
+  --muted: #262629;
   --muted-foreground: #b0b1b5;
-  --accent: #1e1e21;
+  --accent: #2c2c30;
   --accent-foreground: #f8f8f8;
   --destructive: #f87171;
   --destructive-foreground: #0a0a0b;
@@ -63,8 +64,8 @@
   --ring: #c5ff41;
   --lime-accent: #c5ff41;
   --lime-bright: #d4ff6b;
-  --surface: #141416;
-  --surface-2: #1e1e21;
+  --surface: #242427;
+  --surface-2: #2c2c30;
 }
 
 html {
@@ -86,14 +87,14 @@ body {
 
 /* ---------- Glassmorphism ---------- */
 .glass {
-  background: rgba(25, 25, 28, 0.55);
+  background: rgba(42, 42, 45, 0.45);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   border: 1px solid rgba(197, 255, 65, 0.15);
 }
 
 .glass-strong {
-  background: rgba(20, 20, 22, 0.78);
+  background: rgba(20, 20, 22, 0.8);
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   border: 1px solid rgba(197, 255, 65, 0.18);
@@ -148,11 +149,14 @@ body {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-color: #0e0e0e;
+  background-color: #1d1d1d;
   background-image: url("/ganimed-bg.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
+  /* Радиальная маска: планета растворяется в едином фоне без обрезанных краёв */
+  -webkit-mask-image: radial-gradient(115% 115% at 50% 45%, #000 55%, transparent 92%);
+  mask-image: radial-gradient(115% 115% at 50% 45%, #000 55%, transparent 92%);
   animation: ganimed-bg-zoom 18s ease-in-out infinite;
   will-change: transform;
 }
@@ -202,12 +206,12 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0e0e10;
+  background: #161617;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2e;
+  background: #34343a;
   border-radius: 8px;
-  border: 2px solid #0e0e10;
+  border: 2px solid #161617;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(197, 255, 65, 0.45);

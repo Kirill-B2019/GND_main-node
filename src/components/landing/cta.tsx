@@ -10,7 +10,7 @@ export function Cta() {
       <div className="ganimed-hero-bg" aria-hidden />
       <div
         aria-hidden
-        className="absolute inset-0 z-[1] bg-gradient-to-b from-[rgba(10,10,11,0.82)] via-[rgba(10,10,11,0.7)] to-[rgba(10,10,11,0.96)]"
+        className="absolute inset-0 z-[1] bg-gradient-to-b from-[rgba(29,29,29,0.82)] via-[rgba(29,29,29,0.7)] to-[rgba(29,29,29,0.96)]"
       />
       <div className="relative z-[2] mx-auto max-w-4xl px-4 text-center sm:px-6">
         <h2 className="fade-up text-3xl font-extrabold leading-tight tracking-tight md:text-5xl">

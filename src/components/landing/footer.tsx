@@ -1,6 +1,6 @@
 "use client";
 
-import { OctopusLogo } from "./shared";
+import { GndLogo } from "./shared";
 import { useT } from "@/lib/use-t";
 
 export function Footer() {
@@ -20,13 +20,13 @@ export function Footer() {
   ];
 
   return (
-    <footer className="mt-auto border-t border-[rgba(197,255,65,0.14)] bg-[rgba(20,20,22,0.85)] pb-[env(safe-area-inset-bottom)]">
+    <footer className="mt-auto border-t border-[rgba(197,255,65,0.14)] bg-[rgba(17,17,18,0.92)] pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           {/* Бренд */}
           <div>
             <div className="flex items-center gap-3">
-              <OctopusLogo className="h-9 w-9" />
+              <GndLogo className="h-9 w-9" />
               <span className="flex flex-col leading-none">
                 <span className="text-lg font-extrabold text-foreground">{t.brand}</span>
                 <span className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#c5ff41]">

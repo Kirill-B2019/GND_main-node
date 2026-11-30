@@ -12,14 +12,14 @@ export function Hero() {
     >
       {/* Фоновая картинка с анимацией zoom (18s, как на nexus-invest.fund) */}
       <div className="ganimed-hero-bg" aria-hidden />
-      {/* Затемнение для читаемости текста */}
+      {/* Затемнение для читаемости текста — в тон единого фона #1d1d1d */}
       <div
         aria-hidden
-        className="absolute inset-0 z-[1] bg-gradient-to-b from-[rgba(10,10,11,0.72)] via-[rgba(10,10,11,0.62)] to-[rgba(10,10,11,0.94)]"
+        className="absolute inset-0 z-[1] bg-gradient-to-b from-[rgba(29,29,29,0.72)] via-[rgba(29,29,29,0.62)] to-[rgba(29,29,29,0.94)]"
       />
       <div
         aria-hidden
-        className="absolute inset-0 z-[1] bg-gradient-to-r from-[rgba(10,10,11,0.55)] to-transparent"
+        className="absolute inset-0 z-[1] bg-gradient-to-r from-[rgba(29,29,29,0.55)] to-transparent"
       />
 
       <div className="relative z-[2] mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export function MeshBlobs({
   variant = "lime",
 }: {
@@ -60,21 +62,27 @@ export function SectionHeading({
   );
 }
 
-export function OctopusLogo({ className = "h-8 w-8" }: { className?: string }) {
+/**
+ * Логотип блокчейна GANYMEDE (планета с сетью узлов).
+ * PNG с прозрачным фоном — единый фон страницы #1d1d1d совпадает
+ * с фоном оригинального лого (aml.gnd-net.com/images/logo-gnd.png).
+ */
+export function GndLogo({
+  className = "h-9 w-9",
+  priority = false,
+}: {
+  className?: string;
+  priority?: boolean;
+}) {
   return (
-    <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden>
-      <circle cx="32" cy="26" r="12" fill="#C5FF41" />
-      <circle cx="32" cy="26" r="12" stroke="#D4FF6B" strokeWidth="1.5" opacity="0.7" />
-      <circle cx="28" cy="25" r="2" fill="#0A0A0B" />
-      <circle cx="36" cy="25" r="2" fill="#0A0A0B" />
-      <path d="M22 34 C 14 42, 10 48, 6 56" stroke="#C5FF41" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
-      <path d="M27 37 C 24 45, 23 50, 21 58" stroke="#2DD4BF" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
-      <path d="M37 37 C 40 45, 41 50, 43 58" stroke="#A78BFA" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
-      <path d="M42 34 C 50 42, 54 48, 58 56" stroke="#C5FF41" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
-      <circle cx="6" cy="56" r="3" fill="#C5FF41" />
-      <circle cx="21" cy="58" r="3" fill="#2DD4BF" />
-      <circle cx="43" cy="58" r="3" fill="#A78BFA" />
-      <circle cx="58" cy="56" r="3" fill="#C5FF41" />
-    </svg>
+    <Image
+      src="/logo-gnd-mark.png"
+      alt=""
+      aria-hidden
+      width={104}
+      height={104}
+      priority={priority}
+      className={`${className} object-contain`}
+    />
   );
 }
