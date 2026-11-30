@@ -1,8 +1,11 @@
 // Готовит графические ассеты сайта из исходников в assets-src/:
-//   public/ganimed-bg.png     — фон Hero/CTA (белая планета, прозрачный фон)
 //   public/logo-gnd.png       — полный логотип GANYMEDE Blockchain (прозрачный фон)
 //   public/logo-gnd-mark.png  — знак-планета без текста (прозрачный фон)
 //   src/app/icon.png          — favicon/иконка приложения (планета на фоне #1d1d1d)
+//
+//   public/ganimed-bg.png — фон Hero/CTA здесь НЕ обрабатывается: это
+//   сгенерированный арт на непрозрачном фоне #1D1D1D, копируется в public/
+//   с машины разработчика (см. DEPLOY.md).
 //
 // Единый фон страницы #1d1d1d совпадает с фоном оригинального логотипа,
 // поэтому PNG с прозрачностью сливается со страницей без видимой рамки.
@@ -17,7 +20,7 @@ const MARK_CROP = { left: 265, top: 160, width: 520, height: 520 };
  * Тёмный фон исходника становится прозрачным, белые линии — непрозрачными.
  */
 async function lumToAlpha(src, dst, opts = {}) {
-  const { floor = 30, crop = null, resize = null, flattenBg = null, edgeFadeRect = null } = opts;
+  const { floor = 30, crop = null, resize = null, flattenBg = null } = opts;
   let img = sharp(src);
   if (crop) img = img.extract(crop);
   const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
@@ -29,14 +32,6 @@ async function lumToAlpha(src, dst, opts = {}) {
       const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
       let a = (lum - floor) / (255 - floor);
       a = a < 0 ? 0 : a > 1 ? 1 : a;
-      if (edgeFadeRect) {
-        // Мягкое затухание к границам прямоугольной врезки исходного арта:
-        // жёсткие края чертёжной подложки растворяются в фоне страницы
-        const f = edgeFadeRect;
-        const dist = Math.min(x - f.x0, f.x1 - x, y - f.y0, f.y1 - y);
-        const t = Math.min(Math.max(dist / f.feather, 0), 1);
-        a *= t * t * (3 - 2 * t);
-      }
       out[j] = 255;
       out[j + 1] = 255;
       out[j + 2] = 255;
@@ -63,11 +58,5 @@ await lumToAlpha("assets-src/logo-gnd.png", "src/app/icon.png", {
   crop: MARK_CROP,
   resize: 512,
   flattenBg: { r: 29, g: 29, b: 29 },
-});
-// Фон Hero: белая планета, прозрачный фон. Порог 6 отсекает шум сжатия;
-// края прямоугольной врезки арта (bbox 372..1100 × 86..753) растворяются на 48px
-await lumToAlpha("assets-src/ganimed-bg.png", "public/ganimed-bg.png", {
-  floor: 6,
-  edgeFadeRect: { x0: 374, x1: 1098, y0: 88, y1: 751, feather: 48 },
 });
 console.log("Ассеты готовы.");

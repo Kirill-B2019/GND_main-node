@@ -12,7 +12,7 @@ export function Hero() {
     >
       {/* Фоновая картинка с анимацией zoom (18s, как на nexus-invest.fund) */}
       <div className="ganimed-hero-bg" aria-hidden />
-      {/* Затемнение для читаемости текста — в тон единого фона #1d1d1d */}
+      {/* Затемнение для читаемости текста */}
       <div
         aria-hidden
         className="absolute inset-0 z-[1] bg-gradient-to-b from-[rgba(29,29,29,0.72)] via-[rgba(29,29,29,0.62)] to-[rgba(29,29,29,0.94)]"
@@ -46,6 +46,9 @@ export function Hero() {
             >
               <Coins className="h-5 w-5" aria-hidden />
               {t.hero.ctaPrimary}
+              <span className="rounded-full border border-[#0a0a0b]/30 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#0a0a0b]/75">
+                {t.plannedBadge}
+              </span>
             </a>
             <a
               href="#tokens"

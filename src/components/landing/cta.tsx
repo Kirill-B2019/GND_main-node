@@ -26,6 +26,9 @@ export function Cta() {
           >
             <Pickaxe className="h-5 w-5" aria-hidden />
             {t.cta.primary}
+            <span className="rounded-full border border-[#0a0a0b]/30 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#0a0a0b]/75">
+              {t.plannedBadge}
+            </span>
           </a>
           <a
             href="#tokens"
