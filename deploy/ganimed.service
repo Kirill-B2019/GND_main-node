@@ -1,0 +1,41 @@
+# /etc/systemd/system/ganimed.service
+# Системный сервис для лендинга ГАНИМЕД (Next.js standalone)
+#
+# Установка:
+#   sudo cp deploy/ganimed.service /etc/systemd/system/ganimed.service
+#   # при необходимости поправьте User= и пути WorkingDirectory/ExecStart
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now ganimed
+#   sudo journalctl -u ganimed -f   # смотреть логи
+#
+# Перезапуск после обновления:
+#   cd /var/www/ganimed && git pull && bun install && bun run build
+#   sudo systemctl restart ganimed
+
+[Unit]
+Description=GANYMED landing (Next.js standalone)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/ganimed
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+Environment=DATABASE_URL=file:/var/www/ganimed/db/custom.db
+ExecStart=/usr/local/bin/bun .next/standalone/server.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Небольшая защита процесса
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/www/ganimed
+
+[Install]
+WantedBy=multi-user.target
