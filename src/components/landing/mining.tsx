@@ -61,7 +61,7 @@ export function Mining() {
           {t.mining.stats.map((s) => (
             <div
               key={s.k}
-              className="rounded-2xl border border-[rgba(45,212,191,0.16)] bg-[rgba(10,10,11,0.4)] p-4"
+              className="rounded-2xl border border-[rgba(45,212,191,0.16)] bg-[rgba(17,17,18,0.5)] p-4"
             >
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                 {s.k}

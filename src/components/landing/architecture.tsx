@@ -35,7 +35,7 @@ export function Architecture() {
               >
                 <div
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-                  style={{ background: "rgba(10,10,11,0.4)" }}
+                  style={{ background: "rgba(17,17,18,0.5)" }}
                 >
                   <Layers3 className="h-5 w-5" style={{ color: style.text }} aria-hidden />
                 </div>

@@ -47,7 +47,7 @@ export function Specs() {
             {t.specs.gost.items.map((g) => (
               <div
                 key={g.name}
-                className="rounded-2xl border border-[rgba(197,255,65,0.12)] bg-[rgba(10,10,11,0.4)] p-4"
+                className="rounded-2xl border border-[rgba(197,255,65,0.12)] bg-[rgba(17,17,18,0.5)] p-4"
               >
                 <p className="font-mono text-sm font-bold text-[#c5ff41]">{g.name}</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
