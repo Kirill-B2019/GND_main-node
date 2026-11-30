@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+
+# next.js build output
+.next/
+out/
+
+# production
+server.log
+dev.log
+
+# database (локальные данные)
+db/*.db
+db/*.db-journal
+
+# env
+.env
+.env*.local
+
+# фоновая картинка Hero — не хранится в репозитории, скачать: bash scripts/fetch-bg.sh
+public/ganimed-bg.png
+
+# lockfile (пересоздаётся командой bun install)
+bun.lock
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+
+# среда разработки / песочница (не часть продукта)
+skills/
+download/
+upload/
+.zscripts/
+examples/
+mini-services/
+tests/
+Caddyfile
