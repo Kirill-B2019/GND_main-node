@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-lime-accent: var(--lime-accent);
+  --color-lime-bright: var(--lime-bright);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/*
+  ГАНИМЕД landing — тёмная тема (dark-only).
+  Контраст WCAG AAA: фон #0A0A0B, текст #F8F8F8, muted #B0B1B5.
+  Акцент: лайм #C5FF41.
+*/
+:root {
+  --radius: 0.75rem;
+  --background: #0a0a0b;
+  --foreground: #f8f8f8;
+  --card: rgba(25, 25, 28, 0.6);
+  --card-foreground: #f8f8f8;
+  --popover: #141416;
+  --popover-foreground: #f8f8f8;
+  --primary: #c5ff41;
+  --primary-foreground: #0a0a0b;
+  --secondary: #1e1e21;
+  --secondary-foreground: #f8f8f8;
+  --muted: #1a1a1d;
+  --muted-foreground: #b0b1b5;
+  --accent: #1e1e21;
+  --accent-foreground: #f8f8f8;
+  --destructive: #f87171;
+  --destructive-foreground: #0a0a0b;
+  --border: rgba(197, 255, 65, 0.14);
+  --input: rgba(197, 255, 65, 0.18);
+  --ring: #c5ff41;
+  --lime-accent: #c5ff41;
+  --lime-bright: #d4ff6b;
+  --surface: #141416;
+  --surface-2: #1e1e21;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(197, 255, 65, 0.28);
+  color: #f8f8f8;
+}
+
+/* ---------- Glassmorphism ---------- */
+.glass {
+  background: rgba(25, 25, 28, 0.55);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(197, 255, 65, 0.15);
+}
+
+.glass-strong {
+  background: rgba(20, 20, 22, 0.78);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(197, 255, 65, 0.18);
+}
+
+/* ---------- Gradient text ---------- */
+.gradient-text {
+  background: linear-gradient(120deg, #c5ff41 0%, #34d399 45%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 42px rgba(197, 255, 65, 0.28);
+}
+
+/* ---------- Lift hover ---------- */
+.lift {
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  border-color: rgba(197, 255, 65, 0.4);
+  box-shadow: 0 14px 40px -18px rgba(197, 255, 65, 0.35);
+}
+
+/* ---------- Fade-up (intersection via CSS animation on mount) ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fade-up 0.7s ease both;
+}
+.fade-up-d1 { animation-delay: 0.08s; }
+.fade-up-d2 { animation-delay: 0.16s; }
+.fade-up-d3 { animation-delay: 0.24s; }
+.fade-up-d4 { animation-delay: 0.32s; }
+.fade-up-d5 { animation-delay: 0.4s; }
+.fade-up-d6 { animation-delay: 0.48s; }
+
+/* ---------- Hero background zoom (18s, как на nexus-invest.fund) ---------- */
+@keyframes ganimed-bg-zoom {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.ganimed-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #0e0e0e;
+  background-image: url("/ganimed-bg.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  animation: ganimed-bg-zoom 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ---------- Mesh blobs ---------- */
+@keyframes blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -26px) scale(1.08); }
+  66% { transform: translate(-24px, 18px) scale(0.94); }
+}
+.mesh-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.22;
+  pointer-events: none;
+  animation: blob-float 20s ease-in-out infinite;
+}
+.mesh-blob-lime { background: #c5ff41; }
+.mesh-blob-teal { background: #2dd4bf; }
+.mesh-blob-violet { background: #a78bfa; }
+
+/* ---------- Dot grid background ---------- */
+.grid-bg {
+  background-image: radial-gradient(rgba(197, 255, 65, 0.08) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* ---------- Pulse dot ---------- */
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(197, 255, 65, 0.5); }
+  50% { box-shadow: 0 0 0 7px rgba(197, 255, 65, 0); }
+}
+.pulse-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+/* ---------- Gradient divider ---------- */
+.divider-glow {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 255, 65, 0.45), transparent);
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0e10;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2e;
+  border-radius: 8px;
+  border: 2px solid #0e0e10;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 255, 65, 0.45);
+}
+
+/* ---------- Numbers ---------- */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ganimed-hero-bg,
+  .mesh-blob,
+  .fade-up,
+  .pulse-dot {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
