@@ -29,8 +29,7 @@ export function SectionHeading({
 
 /**
  * Логотип блокчейна GANYMEDE (планета с сетью узлов).
- * PNG с прозрачным фоном — единый фон страницы #191919
- * (источник: aml.gnd-net.com/images/logo-gnd.png).
+ * SVG из public/logo.svg — единый фон страницы #191919.
  */
 export function GndLogo({
   className = "h-9 w-9",
@@ -41,7 +40,7 @@ export function GndLogo({
 }) {
   return (
     <Image
-      src="/logo-gnd-mark.png"
+      src="/logo.svg"
       alt=""
       aria-hidden
       width={104}

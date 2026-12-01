@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Coins } from "lucide-react";
+import { ArrowRight, Radar } from "lucide-react";
 import { useT } from "@/lib/use-t";
 
 export function Hero() {
@@ -31,14 +31,13 @@ export function Hero() {
 
           <div className="fade-up fade-up-d4 mt-8 flex flex-wrap items-center gap-4">
             <a
-              href="#mining"
+              href="https://scan.gnd-net.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-md bg-[#c5ff41] px-7 py-3.5 text-base font-bold text-[#0e0e0e] transition-colors hover:bg-[#d4ff6b]"
             >
-              <Coins className="h-5 w-5" aria-hidden />
+              <Radar className="h-5 w-5" aria-hidden />
               {t.hero.ctaPrimary}
-              <span className="rounded-full border border-[#0e0e0e]/30 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#0e0e0e]/75">
-                {t.plannedBadge}
-              </span>
             </a>
             <a
               href="#tokens"

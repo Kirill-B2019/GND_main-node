@@ -30,11 +30,10 @@ export const translations = {
       subtitle: "в экосистеме НЕКСУС",
       tagline:
         "Российский смарт-блокчейн с ГОСТ-криптографией, токенизацией реальных активов и майнингом собственных ЦФА. Экологические и гуманитарные токены — уже в сети.",
-      ctaPrimary: "Майнинг mGND",
+      ctaPrimary: "Сканер сети",
       ctaSecondary: "Все токены",
-      artCaption: "Смарт-блокчейн · ГОСТ Р 34.10-2012",
       status: [
-        { label: "Сеть", value: "ГАНИМЕД Mainnet" },
+        { label: "Сеть", value: "ГАНИМЕД TestNet" },
         { label: "chain_id", value: "ganimed-1" },
         { label: "Стандарт", value: "GND-st1 · ЦФА 259-ФЗ · 282-ФЗ" },
         { label: "VM", value: "EVM + WASM + Move" },
@@ -201,7 +200,7 @@ export const translations = {
       eyebrow: "Майнинг собственных ЦФА",
       title: "Майнинг mGND",
       subtitle:
-        "mGND — токен экосистемы ГАНИМЕД со статусом ЦФА. Его можно «зарабатывать»: вы запускаете узел, блокируете залог и подтверждаете блоки. Это не классический майнинг на ASIC — здесь работает модель PoSA: награда зависит от стабильности и честности, а не от вычислительной мощности.",
+        "mGND — токен экосистемы ГАНИМЕД со статусом ЦФА. Его можно «зарабатывать»: вы запускаете узел, блокируете залог и подтверждаете блоки. Это не классический майнинг на ASIC — здесь работает модель PoSA, то есть награда зависит от стабильности и честности, а не от вычислительной мощности.",
       stepsTitle: "Как получать mGND",
       steps: [
         {
@@ -211,12 +210,12 @@ export const translations = {
         },
         {
           title: "Залог",
-          desc: "Блокируете GND. Залог защищает сеть: за сбои и мошеннические действия система применяет slashing — списание части средств.",
+          desc: "Блокируете GND. Залог защищает сеть: за сбои и мошеннические действия система применяет slashing (списание части средств).",
           tag: "Slashing",
         },
         {
           title: "PoSA",
-          desc: "Узел подтверждает и подписывает блоки по ГОСТ Р 34.10-2012. Решение принимается с учётом «доли» (залога): главное — не хешрейт, а непрерывная корректная работа.",
+          desc: "Узел подтверждает и подписывает блоки по ГОСТ Р 34.10-2012. Решение принимается с учётом «доли» (залога), поэтому главное — не хешрейт, а непрерывная корректная работа.",
           tag: "",
         },
         {
@@ -487,11 +486,10 @@ export const translations = {
       subtitle: "in the NEKSUS ecosystem",
       tagline:
         "A Russian smart blockchain with GOST cryptography, real-world asset tokenization and native DFA mining. Environmental and humanitarian tokens are already live.",
-      ctaPrimary: "mGND Mining",
+      ctaPrimary: "Network scanner",
       ctaSecondary: "All tokens",
-      artCaption: "Smart blockchain · GOST R 34.10-2012",
       status: [
-        { label: "Network", value: "GANYMEDE Mainnet" },
+        { label: "Network", value: "GANYMEDE TestNet" },
         { label: "chain_id", value: "ganimed-1" },
         { label: "Standard", value: "GND-st1 · DFA 259-FZ · 282-FZ" },
         { label: "VM", value: "EVM + WASM + Move" },
@@ -658,7 +656,7 @@ export const translations = {
       eyebrow: "Native DFA mining",
       title: "mGND Mining",
       subtitle:
-        "mGND is the GANYMEDE ecosystem token with DFA status. You can «earn» it: you run a node, lock a stake and confirm blocks. This is not classic ASIC mining — the PoSA model applies: the reward depends on stability and honesty, not on computing power.",
+        "mGND is the GANYMEDE ecosystem token with DFA status. You can «earn» it: you run a node, lock a stake and confirm blocks. This is not classic ASIC mining — the PoSA model applies, meaning the reward depends on stability and honesty, not on computing power.",
       stepsTitle: "How to earn mGND",
       steps: [
         {
@@ -668,12 +666,12 @@ export const translations = {
         },
         {
           title: "Stake collateral",
-          desc: "Lock GND. The stake protects the network: failures and malicious actions trigger slashing — a partial write-off of funds.",
+          desc: "Lock GND. The stake protects the network: failures and malicious actions trigger slashing (a partial write-off of funds).",
           tag: "Slashing",
         },
         {
           title: "PoSA",
-          desc: "The node confirms and signs blocks under GOST R 34.10-2012. Decisions are weighted by the stake share: what matters is not hashrate but continuous correct operation.",
+          desc: "The node confirms and signs blocks under GOST R 34.10-2012. Decisions are weighted by the stake share, so what matters is not hashrate but continuous correct operation.",
           tag: "",
         },
         {
