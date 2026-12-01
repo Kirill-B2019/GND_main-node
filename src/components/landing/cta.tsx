@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Pickaxe } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useT } from "@/lib/use-t";
 
 export function Cta() {
@@ -16,15 +16,15 @@ export function Cta() {
             {t.cta.subtitle}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            {/* "На платформу" — внешняя ссылка на платформу НЕКСУС */}
             <a
-              href="#mining"
+              href={t.platformUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-md bg-[#c5ff41] px-7 py-3.5 text-base font-bold text-[#0e0e0e] transition-colors hover:bg-[#d4ff6b]"
             >
-              <Pickaxe className="h-5 w-5" aria-hidden />
               {t.cta.primary}
-              <span className="rounded-full border border-[#0e0e0e]/30 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#0e0e0e]/75">
-                {t.plannedBadge}
-              </span>
+              <ArrowUpRight className="h-5 w-5" aria-hidden />
             </a>
             <a
               href="#tokens"
