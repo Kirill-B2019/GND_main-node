@@ -2,7 +2,7 @@
 
 import { CheckCircle2, Clock, CircleDashed } from "lucide-react";
 import { useT } from "@/lib/use-t";
-import { MeshBlobs, SectionHeading } from "./shared";
+import { SectionHeading } from "./shared";
 
 /** Статус фазы по индексу: 0–3 готово, 4 в работе, 5–6 запланировано */
 function phaseStatus(index: number): "done" | "progress" | "planned" {
@@ -15,7 +15,6 @@ export function Roadmap() {
   const t = useT();
   return (
     <section id="roadmap" className="relative scroll-mt-24 py-20 md:py-28">
-      <MeshBlobs variant="teal" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={t.roadmap.eyebrow}
@@ -27,7 +26,7 @@ export function Roadmap() {
           {/* Вертикальная линия */}
           <div
             aria-hidden
-            className="absolute left-[19px] top-2 bottom-2 w-px bg-gradient-to-b from-[#c5ff41] via-[rgba(197,255,65,0.35)] to-transparent md:left-1/2"
+            className="absolute left-[19px] top-2 bottom-2 w-px bg-white/12 md:left-1/2"
           />
           <div className="flex flex-col gap-6">
             {t.roadmap.phases.map((phase, i) => {
@@ -43,10 +42,10 @@ export function Roadmap() {
                     <div
                       className={`flex h-10 w-10 items-center justify-center rounded-full border ${
                         status === "done"
-                          ? "border-[rgba(74,222,128,0.5)] bg-[rgba(74,222,128,0.12)] text-[#4ade80]"
+                          ? "border-[rgba(197,255,65,0.5)] bg-[rgba(197,255,65,0.12)] text-[#c5ff41]"
                           : status === "progress"
-                            ? "border-[rgba(251,191,36,0.5)] bg-[rgba(251,191,36,0.12)] text-[#fbbf24]"
-                            : "border-[rgba(176,177,181,0.35)] bg-[rgba(176,177,181,0.08)] text-muted-foreground"
+                            ? "border-[rgba(34,209,238,0.5)] bg-[rgba(34,209,238,0.12)] text-[#22d1ee]"
+                            : "border-[rgba(177,178,184,0.35)] bg-[rgba(177,178,184,0.08)] text-[#b1b2b8]"
                       }`}
                     >
                       {status === "done" ? (
@@ -60,7 +59,7 @@ export function Roadmap() {
                   </div>
                   {/* Карточка */}
                   <article
-                    className={`glass lift w-full rounded-2xl p-5 md:w-[calc(50%-3rem)] ${left ? "md:mr-auto" : "md:ml-auto"}`}
+                    className={`glass lift w-full rounded-lg p-5 md:w-[calc(50%-3rem)] ${left ? "md:mr-auto" : "md:ml-auto"}`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="tnum font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
@@ -69,10 +68,10 @@ export function Roadmap() {
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                           status === "done"
-                            ? "bg-[rgba(74,222,128,0.12)] text-[#4ade80]"
+                            ? "bg-[rgba(197,255,65,0.12)] text-[#c5ff41]"
                             : status === "progress"
-                              ? "bg-[rgba(251,191,36,0.12)] text-[#fbbf24]"
-                              : "bg-[rgba(176,177,181,0.1)] text-muted-foreground"
+                              ? "bg-[rgba(34,209,238,0.12)] text-[#22d1ee]"
+                              : "bg-[rgba(177,178,184,0.1)] text-[#b1b2b8]"
                         }`}
                       >
                         {t.roadmap.statuses[status]}

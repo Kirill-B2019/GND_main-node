@@ -13,7 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useT } from "@/lib/use-t";
-import { MeshBlobs, SectionHeading } from "./shared";
+import { SectionHeading } from "./shared";
 
 type TokenId = "gnd" | "gani" | "mgnd" | "ignd" | "gnd-rwa" | "gnd-eco" | "gnd-hum";
 type Filter = "all" | "utility" | "governance" | "mining" | "rwa" | "eco" | "humanitarian";
@@ -28,14 +28,15 @@ const TOKEN_ICONS: Record<TokenId, LucideIcon> = {
   "gnd-hum": HeartHandshake,
 };
 
+/* Цвета токенов — строго из палитры nexus-invest.fund */
 const TOKEN_COLORS: Record<TokenId, { text: string; bg: string; border: string }> = {
   gnd: { text: "#C5FF41", bg: "rgba(197,255,65,0.12)", border: "rgba(197,255,65,0.35)" },
-  gani: { text: "#A78BFA", bg: "rgba(167,139,250,0.12)", border: "rgba(167,139,250,0.35)" },
-  mgnd: { text: "#2DD4BF", bg: "rgba(45,212,191,0.12)", border: "rgba(45,212,191,0.35)" },
-  ignd: { text: "#FBBF24", bg: "rgba(251,191,36,0.12)", border: "rgba(251,191,36,0.35)" },
-  "gnd-rwa": { text: "#FB7185", bg: "rgba(251,113,133,0.12)", border: "rgba(251,113,133,0.35)" },
-  "gnd-eco": { text: "#4ADE80", bg: "rgba(74,222,128,0.12)", border: "rgba(74,222,128,0.35)" },
-  "gnd-hum": { text: "#22D3EE", bg: "rgba(34,211,238,0.12)", border: "rgba(34,211,238,0.35)" },
+  gani: { text: "#3D5AF1", bg: "rgba(61,90,241,0.12)", border: "rgba(61,90,241,0.35)" },
+  mgnd: { text: "#22D1EE", bg: "rgba(34,209,238,0.12)", border: "rgba(34,209,238,0.35)" },
+  ignd: { text: "#B1B2B8", bg: "rgba(177,178,184,0.12)", border: "rgba(177,178,184,0.35)" },
+  "gnd-rwa": { text: "#F87171", bg: "rgba(248,113,113,0.12)", border: "rgba(248,113,113,0.35)" },
+  "gnd-eco": { text: "#52B8AA", bg: "rgba(82,184,170,0.12)", border: "rgba(82,184,170,0.35)" },
+  "gnd-hum": { text: "#D1D3D4", bg: "rgba(209,211,212,0.12)", border: "rgba(209,211,212,0.35)" },
 };
 
 const FILTER_MAP: Record<Filter, TokenId[]> = {
@@ -63,7 +64,6 @@ export function Tokenomics() {
 
   return (
     <section id="tokens" className="relative scroll-mt-24 py-20 md:py-28">
-      <MeshBlobs variant="violet" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={t.tokens.eyebrow}
@@ -86,8 +86,8 @@ export function Tokenomics() {
               onClick={() => setFilter(key)}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition-all ${
                 filter === key
-                  ? "bg-[#c5ff41] text-[#0a0a0b] shadow-[0_0_20px_rgba(197,255,65,0.35)]"
-                  : "glass text-muted-foreground hover:border-[rgba(197,255,65,0.4)] hover:text-[#c5ff41]"
+                  ? "bg-[#c5ff41] text-[#0e0e0e]"
+                  : "glass text-[#b1b2b8] hover:border-white/25 hover:text-[#c5ff41]"
               }`}
             >
               {t.tokens.filters[key]}
@@ -103,8 +103,7 @@ export function Tokenomics() {
             return (
               <article
                 key={token.id}
-                className={`glass lift fade-up fade-up-d${(i % 6) + 1} flex flex-col rounded-2xl p-6`}
-                style={{ borderColor: color.border }}
+                className={`glass lift fade-up fade-up-d${(i % 6) + 1} flex flex-col rounded-lg p-6`}
               >
                 <div className="mb-4 flex items-center justify-between">
                   <div
@@ -126,7 +125,7 @@ export function Tokenomics() {
                 <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted-foreground">
                   {token.desc}
                 </p>
-                <dl className="mt-4 grid gap-2 border-t border-[rgba(197,255,65,0.1)] pt-4">
+                <dl className="mt-4 grid gap-2 border-t border-white/8 pt-4">
                   {token.props.map((p) => (
                     <div key={p.k} className="flex items-center justify-between gap-3 text-sm">
                       <dt className="text-muted-foreground">{p.k}</dt>

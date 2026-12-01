@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import { useLangStore } from "@/lib/lang-store";
 import { Header } from "@/components/landing/header";

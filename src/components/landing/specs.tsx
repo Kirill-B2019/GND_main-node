@@ -2,13 +2,12 @@
 
 import { Gauge, Lock } from "lucide-react";
 import { useT } from "@/lib/use-t";
-import { MeshBlobs, SectionHeading } from "./shared";
+import { SectionHeading } from "./shared";
 
 export function Specs() {
   const t = useT();
   return (
     <section id="specs" className="relative scroll-mt-24 py-20 md:py-28">
-      <MeshBlobs variant="teal" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={t.specs.eyebrow}
@@ -20,7 +19,7 @@ export function Specs() {
           {t.specs.kpis.map((kpi, i) => (
             <div
               key={kpi.label}
-              className={`glass lift fade-up fade-up-d${(i % 6) + 1} rounded-2xl p-5 text-center`}
+              className={`glass lift fade-up fade-up-d${(i % 6) + 1} rounded-lg p-5 text-center`}
             >
               <p className="tnum font-mono text-2xl font-extrabold text-[#c5ff41] md:text-3xl">
                 {kpi.value}
@@ -31,9 +30,9 @@ export function Specs() {
           ))}
         </div>
 
-        <div className="glass fade-up mt-10 rounded-3xl p-6 md:p-8">
+        <div className="glass fade-up mt-10 rounded-lg p-6 md:p-8">
           <div className="mb-6 flex items-center gap-3">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[rgba(197,255,65,0.12)]">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#3b4725]">
               <Lock className="h-5 w-5 text-[#c5ff41]" aria-hidden />
             </div>
             <div>
@@ -47,7 +46,7 @@ export function Specs() {
             {t.specs.gost.items.map((g) => (
               <div
                 key={g.name}
-                className="rounded-2xl border border-[rgba(197,255,65,0.12)] bg-[rgba(17,17,18,0.5)] p-4"
+                className="rounded-lg border border-white/8 bg-[#0e0e0e] p-4"
               >
                 <p className="font-mono text-sm font-bold text-[#c5ff41]">{g.name}</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
