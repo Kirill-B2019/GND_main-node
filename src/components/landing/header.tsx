@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useLangStore } from "@/lib/lang-store";
 import { useT } from "@/lib/use-t";
 import { GndLogo } from "./shared";
@@ -100,14 +100,15 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          {/* Кнопка "На платформу" — внешняя ссылка на платформу НЕКСУС */}
           <a
-            href="#mining"
-            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-md bg-[#c5ff41] pl-4 pr-2 text-sm font-bold text-[#0e0e0e] transition-colors hover:bg-[#d4ff6b] sm:inline-flex"
+            href={t.platformUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-md bg-[#c5ff41] px-4 text-sm font-bold text-[#0e0e0e] transition-colors hover:bg-[#d4ff6b] sm:inline-flex"
           >
             {t.headerCta}
-            <span className="rounded-full border border-[#0e0e0e]/30 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#0e0e0e]/75">
-              {t.plannedBadge}
-            </span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
           </a>
           <LanguageToggle />
           <button
@@ -139,14 +140,14 @@ export function Header() {
               </a>
             ))}
             <a
-              href="#mining"
+              href={t.platformUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-[#c5ff41] px-4 py-3 text-base font-bold text-[#0e0e0e]"
             >
               {t.headerCta}
-              <span className="rounded-full border border-[#0e0e0e]/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#0e0e0e]/75">
-                {t.plannedBadge}
-              </span>
+              <ArrowUpRight className="h-5 w-5" aria-hidden />
             </a>
           </nav>
         </div>

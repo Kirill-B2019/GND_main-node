@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ArrowRight, Radar } from "lucide-react";
 import { useT } from "@/lib/use-t";
+import { GndLogo } from "./shared";
 
 export function Hero() {
   const t = useT();
@@ -14,6 +15,9 @@ export function Hero() {
       <div className="relative z-[2] mx-auto grid w-full max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8">
         {/* Текстовая колонка */}
         <div>
+          {/* Логотип блокчейна ГАНИМЕД — планета с сетью узлов */}
+          <GndLogo className="fade-up mb-6 h-16 w-16 md:h-24 md:w-24" priority />
+
           <div className="fade-up mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 px-4 py-2">
             <span className="pulse-dot h-2 w-2 rounded-full bg-[#c5ff41]" aria-hidden />
             <span className="text-sm font-semibold text-foreground">{t.hero.badge}</span>

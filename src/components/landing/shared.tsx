@@ -1,4 +1,8 @@
-import Image from "next/image";
+import {
+  LOGO_GANIMED_SRC,
+  LOGO_GANIMED_WIDTH,
+  LOGO_GANIMED_HEIGHT,
+} from "@/lib/logo-ganimed";
 
 export function SectionHeading({
   eyebrow,
@@ -28,8 +32,9 @@ export function SectionHeading({
 }
 
 /**
- * Логотип блокчейна GANYMEDE (планета с сетью узлов).
- * SVG из public/logo.svg — единый фон страницы #191919.
+ * Логотип блокчейна ГАНИМЕД (планета с сетью узлов).
+ * Официальный PNG (upload/logoGanimed.png), встроен data-URI — см. src/lib/logo-ganimed.ts.
+ * Прозрачный фон, единый с фоном страницы #191919.
  */
 export function GndLogo({
   className = "h-9 w-9",
@@ -39,13 +44,14 @@ export function GndLogo({
   priority?: boolean;
 }) {
   return (
-    <Image
-      src="/logo.svg"
+    <img
+      src={LOGO_GANIMED_SRC}
       alt=""
       aria-hidden
-      width={104}
-      height={104}
-      priority={priority}
+      width={LOGO_GANIMED_WIDTH}
+      height={LOGO_GANIMED_HEIGHT}
+      fetchPriority={priority ? "high" : "auto"}
+      decoding="async"
       className={`${className} object-contain`}
     />
   );
