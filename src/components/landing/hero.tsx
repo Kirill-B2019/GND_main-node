@@ -1,9 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowRight, Radar } from "lucide-react";
 import { useT } from "@/lib/use-t";
 import { GndLogo } from "./shared";
+import {
+  HERO_ART_SRC,
+  HERO_ART_WIDTH,
+  HERO_ART_HEIGHT,
+} from "@/lib/hero-art";
 
 export function Hero() {
   const t = useT();
@@ -66,14 +70,16 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Арт: токены GND и GANI (как на nexus-invest.fund/ganimed) */}
+        {/* Арт: токены GND и GANI (как на nexus-invest.fund/ganimed).
+            Встроен data-URI — см. src/lib/hero-art.ts. */}
         <div className="fade-up fade-up-d2 hidden lg:block">
-          <Image
-            src="/gndgani.png"
+          <img
+            src={HERO_ART_SRC}
             alt="Токены GND и GANI"
-            width={740}
-            height={641}
-            priority
+            width={HERO_ART_WIDTH}
+            height={HERO_ART_HEIGHT}
+            fetchPriority="high"
+            decoding="async"
             className="mx-auto h-auto w-full max-w-[560px] object-contain"
           />
         </div>
