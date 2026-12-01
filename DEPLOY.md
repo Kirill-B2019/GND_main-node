@@ -122,8 +122,8 @@ rsync -avz --exclude node_modules --exclude .next --exclude db/*.db \
 
 ## Шаг 4. Графика сайта
 
-В репозитории нет бинарной графики (её готовит скрипт) и сгенерированного
-фона Hero. Порядок:
+В репозитории нет бинарной графики — её скачивает и готовит скрипт
+`scripts/fetch-bg.sh`. Порядок:
 
 ```bash
 cd /var/www/ganimed
@@ -132,12 +132,12 @@ cd /var/www/ganimed
 #     с aml.gnd-net.com и обрабатывает (sharp уже в зависимостях)
 bash scripts/fetch-bg.sh          # + флаг --full, если нужен полный лого с текстом
 
-# 4.2 Фон Hero (public/ganimed-bg.png) — сгенерированный арт, в репозитории
-#     не хранится. Скопировать с машины разработчика (с той папки, где проект):
-scp public/ganimed-bg.png user@SERVER_IP:/var/www/ganimed/public/
+# 4.2 Токены GND и GANI для Hero (public/gndgani.png) — скрипт скачивает
+#     копию с nexus-invest.fund (внутри проекта, без горячих ссылок):
+#     входит в шаг 4.1 (bash scripts/fetch-bg.sh)
 ```
 
-Проверка: в `public/` должны лежать `ganimed-bg.png`, `logo-gnd.png`,
+Проверка: в `public/` должны лежать `gndgani.png`, `logo-gnd.png`,
 `logo-gnd-mark.png`, в `src/app/` — `icon.png`.
 
 > Порядок важен: графика должна быть на месте **до** сборки (шаг 5) —
@@ -321,8 +321,8 @@ sudo ufw status
 # код обновляем от имени владельца файлов (www-data):
 sudo -u www-data git -C /var/www/ganimed pull
 cd /var/www/ganimed
-sudo -u www-data bash scripts/fetch-bg.sh        # лого/иконка, если изменились
-# фон Hero обычно не меняется; при необходимости — снова scp (шаг 4.2)
+sudo -u www-data bash scripts/fetch-bg.sh        # лого/иконка/токены Hero, если изменились
+# ganimed-bg.png больше не нужен: Hero использует gndgani.png (шаг 4)
 sudo -u www-data bun install
 sudo -u www-data bunx prisma generate
 sudo -u www-data bun run db:push                 # только если менялась схема БД
@@ -345,7 +345,7 @@ sudo systemctl stop ganimed && cp /var/www/ganimed/db/custom.db /root/backup.db 
 | `deploy/ganimed.service` | `/etc/systemd/system/ganimed.service` |
 | `deploy/nginx-ganimed.conf` | `/etc/nginx/sites-available/ganimed` |
 | `scripts/fetch-bg.sh` | выполняется в папке проекта (`bash scripts/fetch-bg.sh`) |
-| `public/ganimed-bg.png` | копируется с машины разработчика через scp |
+| `public/gndgani.png` | скачивается скриптом `scripts/fetch-bg.sh` (копия с nexus-invest.fund) |
 
 ---
 

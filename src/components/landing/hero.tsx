@@ -63,26 +63,16 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Арт-панель: планета с сетью узлов в плоской рамке (как карточки НЕКСУС) */}
+        {/* Арт: токены GND и GANI (как на nexus-invest.fund/ganimed) */}
         <div className="fade-up fade-up-d2 hidden lg:block">
-          <div className="overflow-hidden rounded-lg border border-white/8 bg-[#0e0e0e]">
-            <Image
-              src="/ganimed-bg.png"
-              alt="Блокчейн ГАНИМЕД — планета Ганимед с сетью узлов"
-              width={1408}
-              height={768}
-              priority
-              className="h-auto w-full object-cover"
-            />
-            <div className="flex items-center justify-between gap-3 border-t border-white/8 px-4 py-2.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#898a8a]">
-                {t.hero.artCaption}
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#c5ff41]">
-                PoSA
-              </span>
-            </div>
-          </div>
+          <Image
+            src="/gndgani.png"
+            alt="Токены GND и GANI"
+            width={740}
+            height={641}
+            priority
+            className="mx-auto h-auto w-full max-w-[560px] object-contain"
+          />
         </div>
       </div>
     </section>

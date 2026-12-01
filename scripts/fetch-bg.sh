@@ -3,13 +3,11 @@
 #   public/logo-gnd-mark.png  — знак-планета логотипа (шапка, подвал)
 #   src/app/icon.png          — favicon (планета на фоне #1d1d1d)
 #   public/logo-gnd.png       — полный логотип: bash scripts/fetch-bg.sh --full
-#
-#   public/ganimed-bg.png     — фон Hero/CTA скриптом НЕ создаётся:
-#                               это сгенерированный арт, копируется с машины
-#                               разработчика (см. DEPLOY.md, шаг 4):
-#                               scp public/ganimed-bg.png user@SERVER_IP:/var/www/ganimed/public/
+#   public/gndgani.png        — токены GND и GANI для Hero
+#                               (как на nexus-invest.fund/ganimed)
 #
 # Источник лого: https://aml.gnd-net.com/images/logo-gnd.png
+# Источник токенов: https://nexus-invest.fund/assets/imgs/page/homepage1/gndgani.png
 # Запуск: bash scripts/fetch-bg.sh
 set -euo pipefail
 
@@ -29,14 +27,13 @@ else
   node scripts/prepare-assets.mjs ${1:-}
 fi
 
-# 3. Фон Hero — проверка наличия (в репозитории его нет)
-if [ ! -f "public/ganimed-bg.png" ]; then
-  echo ""
-  echo "ВНИМАНИЕ: public/ganimed-bg.png отсутствует!"
-  echo "Это сгенерированный арт (в репозитории не хранится)."
-  echo "Скопируйте его с машины разработчика:"
-  echo "  scp public/ganimed-bg.png USER@SERVER_IP:/var/www/ganimed/public/"
-  echo "Без него Hero и CTA-блоки останутся без фоновой картинки (сайт продолжит работать)."
+# 3. Токены GND и GANI для Hero — скачивается локально, горячих ссылок нет:
+if [ ! -f "public/gndgani.png" ]; then
+  echo "Скачиваю токены GND и GANI (gndgani.png)..."
+  curl -fsSL "https://nexus-invest.fund/assets/imgs/page/homepage1/gndgani.png" -o "public/gndgani.png"
 fi
+
+# Примечание: public/ganimed-bg.png (сгенерированный арт планеты) Hero больше
+# не использует — копировать его с машины разработчика больше не нужно.
 
 echo "Готово. Ассеты на месте."
