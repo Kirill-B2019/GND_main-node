@@ -21,7 +21,8 @@ export const translations = {
       roadmap: "Roadmap",
       ecosystem: "Экосистема",
     },
-    headerCta: "Майнить mGND",
+    headerCta: "На платформу",
+    platformUrl: "https://nexus-invest.fund",
     plannedBadge: "запланирован",
     langSwitch: "Switch language",
     hero: {
@@ -477,7 +478,8 @@ export const translations = {
       roadmap: "Roadmap",
       ecosystem: "Ecosystem",
     },
-    headerCta: "Mine mGND",
+    headerCta: "Go to platform",
+    platformUrl: "https://nexus-invest.fund",
     plannedBadge: "Coming soon",
     langSwitch: "Переключить язык",
     hero: {
