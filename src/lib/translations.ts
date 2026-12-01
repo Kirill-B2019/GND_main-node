@@ -449,7 +449,7 @@ export const translations = {
       title: "Майните собственную ЦФА",
       subtitle:
         "Подключите узел ГАНИМЕД и получайте mGND за подтверждение блоков. Или начните с изучения токенов экосистемы.",
-      primary: "Начать майнинг mGND",
+      primary: "На платформу",
       secondary: "Смотреть токены",
     },
     footer: {
@@ -906,7 +906,7 @@ export const translations = {
       title: "Mine your native DFA",
       subtitle:
         "Connect a GANYMEDE node and earn mGND for block confirmation. Or start by exploring the ecosystem tokens.",
-      primary: "Start mGND mining",
+      primary: "Go to platform",
       secondary: "Explore tokens",
     },
     footer: {
