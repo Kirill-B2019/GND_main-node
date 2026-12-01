@@ -20,7 +20,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="mt-auto border-t border-[rgba(197,255,65,0.14)] bg-[rgba(17,17,18,0.92)] pb-[env(safe-area-inset-bottom)]">
+    <footer className="mt-auto border-t border-white/8 bg-[#0e0e0e] pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           {/* Бренд */}

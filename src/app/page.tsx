@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect } from "react";
 import { useLangStore } from "@/lib/lang-store";
 import { Header } from "@/components/landing/header";
@@ -29,7 +27,7 @@ export default function Home() {
   }, [initLang]);
 
   return (
-    <div className="grid-bg flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
       <main className="flex-1">
         <Hero />

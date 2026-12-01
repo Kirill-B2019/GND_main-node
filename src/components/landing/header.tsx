@@ -15,7 +15,7 @@ export function LanguageToggle() {
       type="button"
       onClick={toggle}
       aria-label={t.langSwitch}
-      className="glass inline-flex h-10 items-center rounded-full px-4 text-sm font-bold text-foreground transition-colors hover:border-[rgba(197,255,65,0.45)] hover:text-[#c5ff41]"
+      className="inline-flex h-10 items-center rounded-md border border-white/10 px-4 text-sm font-bold text-foreground transition-colors hover:border-white/25 hover:text-[#c5ff41]"
     >
       <span className="tnum font-mono">{lang.toUpperCase()}</span>
     </button>
@@ -62,9 +62,7 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "glass-strong border-b border-[rgba(197,255,65,0.14)] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]"
-          : "bg-transparent"
+        scrolled ? "border-b border-white/8 bg-[#191919]" : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:gap-4 lg:px-8">
@@ -94,7 +92,7 @@ export function Header() {
             <a
               key={l.href}
               href={l.href}
-              className="whitespace-nowrap rounded-full px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-[rgba(197,255,65,0.08)] hover:text-[#c5ff41] xl:px-2.5"
+              className="whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium text-[#b1b2b8] transition-colors hover:bg-white/5 hover:text-[#c5ff41] xl:px-2.5"
             >
               {l.label}
             </a>
@@ -104,10 +102,10 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href="#mining"
-            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-full bg-[#c5ff41] pl-4 pr-2 text-sm font-bold text-[#0a0a0b] transition-all hover:bg-[#d4ff6b] hover:shadow-[0_0_24px_rgba(197,255,65,0.45)] sm:inline-flex"
+            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-md bg-[#c5ff41] pl-4 pr-2 text-sm font-bold text-[#0e0e0e] transition-colors hover:bg-[#f4f6f9] sm:inline-flex"
           >
             {t.headerCta}
-            <span className="rounded-full border border-[#0a0a0b]/30 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#0a0a0b]/75">
+            <span className="rounded-full border border-[#0e0e0e]/30 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#0e0e0e]/75">
               {t.plannedBadge}
             </span>
           </a>
@@ -117,7 +115,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="glass inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground xl:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 text-foreground transition-colors hover:border-white/25 xl:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -125,7 +123,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="glass-strong border-t border-[rgba(197,255,65,0.14)] xl:hidden">
+        <div className="border-t border-white/8 bg-[#191919] xl:hidden">
           <nav
             className="mx-auto grid max-h-[calc(100dvh-4rem)] max-w-7xl gap-1 overflow-y-auto px-4 py-4 sm:px-6"
             aria-label="Mobile"
@@ -135,7 +133,7 @@ export function Header() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-[rgba(197,255,65,0.08)] hover:text-[#c5ff41]"
+                className="rounded-md px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-white/5 hover:text-[#c5ff41]"
               >
                 {l.label}
               </a>
@@ -143,10 +141,10 @@ export function Header() {
             <a
               href="#mining"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#c5ff41] px-4 py-3 text-base font-bold text-[#0a0a0b]"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-[#c5ff41] px-4 py-3 text-base font-bold text-[#0e0e0e]"
             >
               {t.headerCta}
-              <span className="rounded-full border border-[#0a0a0b]/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#0a0a0b]/75">
+              <span className="rounded-full border border-[#0e0e0e]/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#0e0e0e]/75">
                 {t.plannedBadge}
               </span>
             </a>
