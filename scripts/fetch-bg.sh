@@ -3,11 +3,12 @@
 #   public/logo-gnd-mark.png  — знак-планета логотипа (шапка, подвал)
 #   src/app/icon.png          — favicon (планета на фоне #1d1d1d)
 #   public/logo-gnd.png       — полный логотип: bash scripts/fetch-bg.sh --full
-#   public/gndgani.png        — токены GND и GANI для Hero
-#                               (как на nexus-invest.fund/ganimed)
+#
+# Арт Hero (токены GND и GANI) НЕ скачивается: он встроен в код как
+# data-URI — см. src/lib/hero-art.ts. Исходник можно положить в
+# assets-src/ вручную, если арт нужно перегенерировать.
 #
 # Источник лого: https://aml.gnd-net.com/images/logo-gnd.png
-# Источник токенов: https://nexus-invest.fund/assets/imgs/page/homepage1/gndgani.png
 # Запуск: bash scripts/fetch-bg.sh
 set -euo pipefail
 
@@ -27,11 +28,8 @@ else
   node scripts/prepare-assets.mjs ${1:-}
 fi
 
-# 3. Токены GND и GANI для Hero — скачивается локально, горячих ссылок нет:
-if [ ! -f "public/gndgani.png" ]; then
-  echo "Скачиваю токены GND и GANI (gndgani.png)..."
-  curl -fsSL "https://nexus-invest.fund/assets/imgs/page/homepage1/gndgani.png" -o "public/gndgani.png"
-fi
+# 3. Арт Hero (токены GND и GANI) встроен в код как data-URI
+#    (src/lib/hero-art.ts) — скачивать и копировать ничего не нужно.
 
 # Примечание: public/ganimed-bg.png (сгенерированный арт планеты) Hero больше
 # не использует — копировать его с машины разработчика больше не нужно.
