@@ -18,7 +18,7 @@ export function Cta() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <a
               href="#mining"
-              className="inline-flex items-center gap-2 rounded-md bg-[#c5ff41] px-7 py-3.5 text-base font-bold text-[#0e0e0e] transition-colors hover:bg-[#f4f6f9]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#c5ff41] px-7 py-3.5 text-base font-bold text-[#0e0e0e] transition-colors hover:bg-[#d4ff6b]"
             >
               <Pickaxe className="h-5 w-5" aria-hidden />
               {t.cta.primary}
