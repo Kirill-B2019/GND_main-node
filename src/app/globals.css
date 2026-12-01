@@ -161,6 +161,27 @@ body {
   animation: pulse-dot 2.2s ease-in-out infinite;
 }
 
+/* ---------- Схема «Как AI управляет сетью»: бегущий по трассе сигнал ---------- */
+@keyframes flow-signal {
+  0% { left: 0%; opacity: 0; }
+  6% { opacity: 1; }
+  94% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+.flow-signal {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 9999px;
+  background: #22d1ee;
+  transform: translateY(-50%);
+  animation: flow-signal 6s linear infinite;
+}
+.flow-signal-2 { animation-delay: -2s; }
+.flow-signal-3 { animation-delay: -4s; }
+
 /* ---------- Разделитель секций: сплошная hairline вместо свечения ---------- */
 .divider-glow {
   height: 1px;
@@ -193,6 +214,9 @@ body {
   .fade-up,
   .pulse-dot {
     animation: none !important;
+  }
+  .flow-signal {
+    display: none;
   }
   html {
     scroll-behavior: auto;
