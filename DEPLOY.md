@@ -2,7 +2,7 @@
 
 Полная инструкция «с нуля до продакшена»: Ubuntu 20.04 / 22.04 / 24.04, Nginx, HTTPS.
 
-Архитектура: Next.js собирается в standalone-режим и слушает `127.0.0.1:3000`
+Архитектура: Next.js собирается в standalone-режиме и слушает `127.0.0.1:3000`
 (запуск через systemd), Nginx принимает 80/443, раздаёт кеш-заголовки и
 проксирует запросы на приложение. База — SQLite-файл в `db/`.
 
@@ -132,12 +132,11 @@ cd /var/www/ganimed
 #     с aml.gnd-net.com и обрабатывает (sharp уже в зависимостях)
 bash scripts/fetch-bg.sh          # + флаг --full, если нужен полный лого с текстом
 
-# 4.2 Токены GND и GANI для Hero (public/gndgani.png) — скрипт скачивает
-#     копию с nexus-invest.fund (внутри проекта, без горячих ссылок):
-#     входит в шаг 4.1 (bash scripts/fetch-bg.sh)
+# 4.2 Токены GND и GANI для Hero — встроены в код как data-URI
+#     (src/lib/hero-art.ts), отдельная графика не нужна
 ```
 
-Проверка: в `public/` должны лежать `gndgani.png`, `logo-gnd.png`,
+Проверка: в `public/` должны лежать `logo-gnd.png`,
 `logo-gnd-mark.png`, в `src/app/` — `icon.png`.
 
 > Порядок важен: графика должна быть на месте **до** сборки (шаг 5) —
@@ -322,7 +321,7 @@ sudo ufw status
 sudo -u www-data git -C /var/www/ganimed pull
 cd /var/www/ganimed
 sudo -u www-data bash scripts/fetch-bg.sh        # лого/иконка/токены Hero, если изменились
-# ganimed-bg.png больше не нужен: Hero использует gndgani.png (шаг 4)
+# графика Hero (токены GND/GANI) встроена в код: src/lib/hero-art.ts
 sudo -u www-data bun install
 sudo -u www-data bunx prisma generate
 sudo -u www-data bun run db:push                 # только если менялась схема БД
@@ -345,7 +344,6 @@ sudo systemctl stop ganimed && cp /var/www/ganimed/db/custom.db /root/backup.db 
 | `deploy/ganimed.service` | `/etc/systemd/system/ganimed.service` |
 | `deploy/nginx-ganimed.conf` | `/etc/nginx/sites-available/ganimed` |
 | `scripts/fetch-bg.sh` | выполняется в папке проекта (`bash scripts/fetch-bg.sh`) |
-| `public/gndgani.png` | скачивается скриптом `scripts/fetch-bg.sh` (копия с nexus-invest.fund) |
 
 ---
 
